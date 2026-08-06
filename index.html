@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevMind | Full Stack Developer</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#081b29;
+color:white;
+}
+
+nav{
+position:sticky;
+top:0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 9%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(15px);
+z-index:999;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#00eaff;
+}
+
+.logo span{
+color:#ffce00;
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+.nav-links a:hover,
+.active{
+color:#00eaff;
+}
+
+#menu-btn{
+display:none;
+font-size:25px;
+cursor:pointer;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 9%;
+gap:50px;
+}
+
+.hero-left{
+max-width:600px;
+}
+
+.small-title{
+letter-spacing:3px;
+color:#00eaff;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:65px;
+}
+
+.hero span{
+color:#00eaff;
+}
+
+.typing{
+margin:15px 0;
+color:#ffce00;
+}
+
+.hero p{
+line-height:30px;
+margin-top:20px;
+}
+
+.hero-btn{
+margin-top:35px;
+}
+
+.btn1,.btn2{
+padding:15px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+margin-right:20px;
+transition:.4s;
+}
+
+.btn1{
+background:#00eaff;
+color:black;
+}
+
+.btn2{
+border:2px solid #00eaff;
+color:white;
+}
+
+.btn1:hover{
+transform:translateY(-6px);
+}
+
+.btn2:hover{
+background:#00eaff;
+color:black;
+}
+
+.hero-right{
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.circle{
+width:360px;
+height:360px;
+border-radius:50%;
+background:linear-gradient(45deg,#00eaff,#6c63ff);
+filter:blur(50px);
+animation:float 5s infinite;
+}
+
+.glass-card{
+position:absolute;
+padding:40px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(20px);
+border-radius:20px;
+text-align:center;
+}
+
+.glass-card i{
+font-size:60px;
+color:#00eaff;
+margin-bottom:20px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+padding:80px 9%;
+}
+
+.box{
+background:#102d44;
+padding:40px;
+text-align:center;
+border-radius:15px;
+transition:.4s;
+}
+
+.box:hover{
+transform:translateY(-10px);
+background:#00eaff;
+color:black;
+}
+
+.about{
+padding:100px 9%;
+}
+
+.heading{
+text-align:center;
+margin-bottom:60px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+padding:40px;
+background:#102d44;
+border-radius:20px;
+transition:.4s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card i{
+font-size:50px;
+margin-bottom:20px;
+color:#00eaff;
+}
+
+.cta{
+padding:120px 9%;
+text-align:center;
+}
+
+.cta a{
+display:inline-block;
+margin-top:25px;
+padding:15px 45px;
+background:#00eaff;
+color:black;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+}
+
+footer{
+background:#03111d;
+padding:60px 9% 20px;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+footer a{
+display:block;
+text-decoration:none;
+color:white;
+margin:10px 0;
+}
+
+.social a{
+display:inline-block;
+font-size:22px;
+margin-right:20px;
+}
+
+hr{
+margin:30px 0;
+border:.5px solid gray;
+}
+
+.copyright{
+text-align:center;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-20px);
+}
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:100px;
+}
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.nav-links{
+display:none;
+position:absolute;
+top:70px;
+right:20px;
+background:#102d44;
+padding:20px;
+flex-direction:column;
+border-radius:10px;
+}
+
+.nav-links.show{
+display:flex;
+}
+
+#menu-btn{
+display:block;
+}
+
+.hero h1{
+font-size:45px;
+}
+
+.circle{
+width:250px;
+height:250px;
+}
+}
+    </style>
+</head>
+
+<body>
+
+    <!--================ NAVBAR ================-->
+
+    <nav id="navbar">
+
+        <div class="logo">
+            <span>&lt;/&gt;</span> DevMind
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="index.html" class="active">Home</a></li>
+
+            <!-- Replace these pages later -->
+            <li><a href="services.html">Services</a></li>
+
+            <li><a href="project.html">Projects</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+        </ul>
+
+        <div id="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </nav>
+
+    <!--================ HERO ================-->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <p class="small-title">WELCOME TO Our Web Dev</p>
+
+            <h1>
+                We're
+                <span>DevMind</span>
+            </h1>
+
+            <h2 class="typing"></h2>
+
+            <p>
+
+                Passionate Full Stack Developer building responsive,
+                modern and scalable web applications using HTML,
+                CSS, JavaScript, React, Node.js, Express.js,
+                MongoDB and SQL.
+
+            </p>
+
+            <div class="hero-btn">
+
+                <a href="project.html" class="btn1">
+                    Explore Projects
+                </a>
+
+                <a href="contact.html" class="btn2">
+                    Hire Us
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="circle"></div>
+
+            <div class="glass-card">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>Clean Code</h3>
+
+                <p>
+                    Modern UI • Responsive Design • Performance
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--================ STATS ================-->
+
+    <section class="stats">
+
+        <div class="box">
+            <h2>15+</h2>
+            <p>Projects</p>
+        </div>
+
+        <div class="box">
+            <h2>100%</h2>
+            <p>Responsive</p>
+        </div>
+
+        <div class="box">
+            <h2>24/7</h2>
+            <p>Support</p>
+        </div>
+
+        <div class="box">
+            <h2>Fast</h2>
+            <p>Performance</p>
+        </div>
+
+    </section>
+
+    <!--================ ABOUT WEBSITE ================-->
+
+    <section class="about">
+
+        <div class="heading">
+
+            <h2>Why Choose Our Development?</h2>
+
+            <p>
+
+                We build premium quality websites with attractive
+                UI/UX, smooth animations, SEO friendly structure,
+                responsive layouts and scalable backend solutions.
+
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-laptop-code"></i>
+
+                <h3>Modern Design</h3>
+
+                <p>
+                    Beautiful and clean user interfaces.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-mobile-screen"></i>
+
+                <h3>Responsive</h3>
+
+                <p>
+                    Perfect on Desktop, Tablet and Mobile.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-rocket"></i>
+
+                <h3>Fast Performance</h3>
+
+                <p>
+                    Optimized websites with smooth experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--================ CTA ================-->
+
+    <section class="cta">
+
+        <h2>Let's Build Something Amazing Together</h2>
+
+        <a href="contact.html">
+            Start Project
+        </a>
+
+    </section>
+
+    <!--================ FOOTER ================-->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div>
+
+                <h2>DevPortfolio</h2>
+
+                <p>
+
+                    Professional Full Stack Web Developer creating
+                    modern, responsive and scalable websites.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="project.html">Projects</a>
+                <a href="contact.html">Contact</a>
+
+                <!-- Add More Links Here -->
+                <!--
+                <a href="blog.html">Blog</a>
+                <a href="gallery.html">Gallery</a>
+                -->
+
+            </div>
+
+            <div>
+
+                <h3>Connect</h3>
+
+                <div class="social">
+
+                    <a href="#"><i class="fab fa-github"></i></a>
+
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+
+            © 2026 DevMind. All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
