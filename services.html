@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Professional Services</title>
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* CSS Part */
+        /* ===========================
+   RESET & BODY
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fb;
+    color:#222;
+    line-height:1.6;
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.15);
+    border-radius:50%;
+    top:60px;
+    left:80px;
+    filter:blur(10px);
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:rgba(255,255,255,.12);
+    border-radius:50%;
+    bottom:70px;
+    right:80px;
+    filter:blur(10px);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+    color:#fff;
+}
+
+.hero-content h3{
+    font-size:20px;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:18px;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:15px 40px;
+    border-radius:50px;
+    background:#fff;
+    color:#2563eb;
+    font-weight:600;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:#111827;
+    color:#fff;
+    transform:translateY(-5px);
+}
+
+/* ===========================
+   SERVICES SECTION
+=========================== */
+
+.services{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.title h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.title p{
+    max-width:700px;
+    margin:auto;
+    color:#666;
+}
+
+/* ===========================
+   SERVICE GRID
+=========================== */
+
+.service-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border-radius:20px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.4s;
+
+    opacity:0;
+    transform:translateY(80px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 45px rgba(37,99,235,.25);
+}
+
+.card::before{
+
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+
+    transition:.7s;
+}
+
+.card:hover::before{
+    left:100%;
+}
+
+/* ===========================
+   ICON
+=========================== */
+
+.icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    margin-bottom:25px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.icon i{
+    color:#fff;
+    font-size:35px;
+}
+
+.card:hover .icon{
+    transform:rotate(360deg);
+    transition:.6s;
+}
+
+/* ===========================
+   CARD TEXT
+=========================== */
+
+.card h3{
+    font-size:26px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.card button{
+
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    background:#2563eb;
+    color:#fff;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.card button:hover{
+
+    background:#111827;
+    transform:scale(1.05);
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    background:#111827;
+    color:#fff;
+    text-align:center;
+    padding:60px 20px;
+
+}
+
+footer h2{
+
+    margin-bottom:15px;
+    font-size:35px;
+
+}
+
+footer p{
+
+    color:#d1d5db;
+
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===========================
+            HERO SECTION
+    ============================ -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h3>WHAT WE OFFER</h3>
+
+            <h1>Professional Digital Services For Your Business</h1>
+
+            <p>
+
+                We create modern, responsive and secure websites
+                using the latest technologies for businesses.
+
+            </p>
+
+            <a href="#services" class="btn">
+
+                Explore Services
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+            SERVICES
+    ============================ -->
+
+    <section class="services" id="services">
+
+        <div class="title">
+
+            <h2>Our Services</h2>
+
+            <p>
+
+                We provide complete digital solutions with modern
+                technologies and attractive user experiences.
+
+            </p>
+
+        </div>
+
+        <div class="service-container">
+
+            <!-- Card 1 -->
+
+            <div class="card">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-code"></i>
+
+                </div>
+
+                <h3>Web Development</h3>
+
+                <p>
+
+                    Responsive and modern websites using HTML,
+                    CSS, JavaScript and React.
+
+                </p>
+
+                <button>Learn More</button>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="card">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-palette"></i>
+
+                </div>
+
+                <h3>UI / UX Design</h3>
+
+                <p>
+
+                    Beautiful interfaces with modern layouts
+                    and animations.
+
+                </p>
+
+                <button>Learn More</button>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="card">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                </div>
+
+                <h3>App Development</h3>
+
+                <p>
+
+                    Android and cross-platform mobile
+                    applications.
+
+                </p>
+
+                <button>Learn More</button>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="card">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-cloud"></i>
+
+                </div>
+
+                <h3>Cloud Services</h3>
+
+                <p>
+
+                    Secure cloud deployment and hosting
+                    solutions.
+
+                </p>
+
+                <button>Learn More</button>
+
+            </div>
+
+            <!-- Card 5 -->
+
+            <div class="card">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <h3>Cyber Security</h3>
+
+                <p>
+
+                    Protect your business with advanced
+                    security solutions.
+
+                </p>
+
+                <button>Learn More</button>
+
+            </div>
+
+            <!-- Card 6 -->
+
+            <div class="card">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <h3>AI Solutions</h3>
+
+                <p>
+
+                    AI automation, chatbots and intelligent
+                    business systems.
+
+                </p>
+
+                <button>Learn More</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+            FOOTER
+    ============================ -->
+
+    <footer>
+
+        <h2>Let's Build Something Amazing Together 🚀</h2>
+
+        <p>
+
+            Modern Design | Responsive Development | Quality Services
+
+        </p>
+
+    </footer>
+
+    <script>
+
+        /* JavaScript */
+        // ==========================
+// SELECT ELEMENTS
+// ==========================
+
+const cards = document.querySelectorAll(".card");
+const button = document.querySelector(".btn");
+const heading = document.querySelector(".hero-content h1");
+
+// ==========================
+// SCROLL REVEAL ANIMATION
+// ==========================
+
+function revealCards() {
+
+    const windowHeight = window.innerHeight;
+
+    cards.forEach((card) => {
+
+        const cardTop = card.getBoundingClientRect().top;
+
+        if (cardTop < windowHeight - 100) {
+
+            card.classList.add("show");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", revealCards);
+
+// ==========================
+// SMOOTH SCROLL
+// ==========================
+
+button.addEventListener("click", function (e) {
+
+    e.preventDefault();
+
+    document.querySelector("#services").scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+});
+
+// ==========================
+// HERO TYPING EFFECT
+// ==========================
+
+const text = "Professional Digital Services For Your Business";
+
+let index = 0;
+
+heading.textContent = "";
+
+function typingEffect() {
+
+    if (index < text.length) {
+
+        heading.textContent += text.charAt(index);
+
+        index++;
+
+        setTimeout(typingEffect, 50);
+
+    }
+
+}
+
+// ==========================
+// CARD HOVER EFFECT
+// ==========================
+
+cards.forEach((card) => {
+
+    card.addEventListener("mouseenter", () => {
+
+        card.style.transform = "translateY(-12px) scale(1.03)";
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+// ==========================
+// BUTTON RIPPLE EFFECT
+// ==========================
+
+const buttons = document.querySelectorAll(".card button");
+
+buttons.forEach((btn) => {
+
+    btn.addEventListener("click", function (e) {
+
+        const ripple = document.createElement("span");
+
+        ripple.classList.add("ripple");
+
+        const rect = btn.getBoundingClientRect();
+
+        ripple.style.left = (e.clientX - rect.left) + "px";
+        ripple.style.top = (e.clientY - rect.top) + "px";
+
+        btn.appendChild(ripple);
+
+        setTimeout(() => {
+
+            ripple.remove();
+
+        }, 600);
+
+    });
+
+});
+
+// ==========================
+// HERO FADE-IN ANIMATION
+// ==========================
+
+window.addEventListener("load", () => {
+
+    document.querySelector(".hero-content").style.opacity = "0";
+    document.querySelector(".hero-content").style.transform = "translateY(40px)";
+
+    setTimeout(() => {
+
+        document.querySelector(".hero-content").style.transition = "1s";
+
+        document.querySelector(".hero-content").style.opacity = "1";
+
+        document.querySelector(".hero-content").style.transform = "translateY(0)";
+
+    }, 300);
+
+});
+
+// ==========================
+// INITIALIZE
+// ==========================
+
+window.addEventListener("load", () => {
+
+    revealCards();
+
+    typingEffect();
+
+});
+
+// ==========================
+// CONSOLE MESSAGE
+// ==========================
+
+console.log("🚀 Professional Services Page Loaded Successfully!");
+
+    </script>
+
+</body>
+
+</html>
